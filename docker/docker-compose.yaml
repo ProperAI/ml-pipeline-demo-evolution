@@ -1,0 +1,58 @@
+# version: '3.8' #here for backward compatibility, may be removed once verified to run on AWS, etc. environs -- jwk 3.20.25
+
+x-airflow-common:
+  &airflow-common
+  image: apache/airflow:2.8.1-python3.10
+  environment:
+    &airflow-env
+    CONFIG_MODE: docker
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres/airflow
+    AIRFLOW__CORE__LOAD_EXAMPLES: 'false'
+    AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: 'false'
+    AIRFLOW__CORE__DAG_DISCOVERY_SAFE_MODE: 'false'
+    AIRFLOW__LOGGING__BASE_LOG_FOLDER: /opt/airflow/logs
+    PYTHONPATH: /opt/airflow/src
+  volumes:
+    - ../dags:/opt/airflow/dags
+    - ../config:/opt/airflow/config
+    - ../artifacts:/opt/airflow/artifacts
+    - ../logs:/opt/airflow/logs
+    - ../plugins:/opt/airflow/plugins
+    - ../src:/opt/airflow/src
+  depends_on:
+    - postgres
+
+
+services:
+  postgres:
+    image: postgres:13
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow
+      POSTGRES_DB: airflow
+    volumes:
+      - postgres-db-volume:/var/lib/postgresql/data
+
+  airflow-init:
+    <<: *airflow-common
+    command: >
+      bash -c "
+      airflow db migrate &&
+      airflow users create --username admin --firstname Admin --lastname User --role Admin --email admin@example.com --password admin
+      "
+  
+  webserver:
+    <<: *airflow-common
+    ports:
+      - "8080:8080"
+    command: airflow webserver
+    image: apache/airflow:2.8.1-python3.10
+  
+
+  scheduler:
+    <<: *airflow-common
+    command: airflow scheduler
+
+volumes:
+  postgres-db-volume:

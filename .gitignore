@@ -1,0 +1,84 @@
+# Byte-compiled / optimized files
+__pycache__/
+*.py[cod]
+*.so
+*.pyo
+*.pyd
+
+# Virtual environments
+env/
+venv/
+.venv/
+*.egg-info/
+
+# Conda environments
+conda-meta/
+*.conda
+*.log
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Logs and debugging
+logs/
+*.log
+debug.log
+
+# Airflow-specific
+airflow.cfg
+airflow.db
+dags/__pycache__/
+airflow_logs/
+.airflow/
+
+# Jenkins
+.jenkins/
+workspace/
+builds/
+lastStableBuild/
+lastSuccessfulBuild/
+
+# MLflow
+mlruns/
+mlflow-artifacts/
+
+# VSCode & PyCharm
+.vscode/
+.idea/
+*.iml
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Out of bounds
+.env
+
+# Egg stuff (created when python pkgs are created)
+*.egg-info/
+
+# --- Additional Capstone25 cleanup ---
+# Local data & artifacts
+**/artifacts/
+**/archive/
+**/data/
+**/tmp/
+**/outputs/
+**/checkpoints/
+**/wandb/               # if you use Weights & Biases later
+
+# Docker / infra junk
+**/infra/__pycache__/
+**/infra/build/
+**/docker_build/
+**/compose_cache/
+
+# Experiment metadata
+**/experiment_params.yaml
+**/schema.yaml
+**/pandas_testing.ipynb
+**/Untitled*.ipynb
+
+# Mac & swap files
+*.swp
+*.swo

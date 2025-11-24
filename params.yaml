@@ -1,0 +1,12 @@
+params:
+  data_ingestion:
+    source_url: "https://example.com/data.zip"
+    filename: "NameFromParamsYAML.csv"
+    archive_name: "NameFromParamsYAML.zip"
+    download_timeout: 30
+    max_retries: 3
+    verify_ssl: true
+    unzip: true
+    overwrite_existing: false
+    expected_file_type: "csv"
+    expected_columns: ["id", "value", "timestamp"]

@@ -1,0 +1,73 @@
+
+# local mode is default for dev and config resolution; docker for prod
+mode: local
+  log_level: DEBUG
+
+
+# jwk add variablw name for base path
+paths:
+  local:
+    base: /Users/jwkirby/code/Capstone25
+    logs: logs
+    data: data   # shan't need to use this except for dev/experimental
+    artifacts: artifacts
+  
+  docker: 
+    base: /app   # ?? not/opt/airflow?
+    logs: logs
+    data: data   ### to be used?
+    artifacts: artifacts
+    
+
+data_ingestion:
+  local:
+    # Choose one of following
+    dataset_source: kaggle # or kaggle # or url
+  
+    # remote data source
+    # with kaggle: (ingestion defs will have complete paths)
+    kaggle_dataset: pavan2029/diabetic-data
+    kaggle_token_path: /Users/jwkirby/code/Capstone25/data
+
+    # with url
+    dataset_url: https://www.kaggle.com/datasets/pavan2029/diabetic-data/download
+                         
+    #Local directory/files
+    root_dir: artifacts/data/raw
+    relative_data_file: diabetic-data.csv
+    unzip_dir: data_ingestion/data_zipped
+    # artifacts:
+  
+  docker:
+    dataset_source: kaggle
+    kaggle_dataset: pavan2029/diabetic-data
+    kaggle_token_path: /data #within Docker image
+    relative_data_file: diabetic_data.csv
+
+
+
+data_validation:
+  root_dir: artifacts/data_validation
+  unzip_dir: artifacts/data_validation
+  STATUS_FILE: artifacts/data_validation/status.txt
+
+
+# data_transformation:
+#   root_dir: artifacts/data_transformation
+#   data_path: artifacts/data_ingestion/winequality-red.csv
+
+
+
+model_trainer:
+  root_dir: artifacts/model_trainer
+  train_data_path: artifacts/data_transformation/train.csv
+  test_data_path: artifacts/data_transformation/test.csv
+  model_name: model.joblib
+
+
+
+# model_evaluation:
+#   root_dir: artifacts/model_evaluation
+#   test_data_path: artifacts/data_transformation/test.csv
+#   model_path: artifacts/model_trainer/model.joblib
+#   metric_file_name: artifacts/model_evaluation/metrics.json
