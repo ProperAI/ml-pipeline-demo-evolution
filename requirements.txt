@@ -1,5 +1,5 @@
 pandas
-mlflow==2.20.1
+mlflow==3.5.0rc0
 notebook
 numpy
 scikit-learn
