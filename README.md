@@ -1,8 +1,7 @@
-# 📦 ML Pipeline Demo (Evolution)
+# 📦 ML Pipeline Demo (Evolution 3)
 
-A compact, modular example of an end-to-end machine learning pipeline. This repository shows a clean project structure, clear stage separation, reproducible execution, and MLOps-aligned practices suitable for real-world workflows.
+End-to-end machine learning pipeline, includes:
 
-This demo includes:
 - Data ingestion  
 - Validation  
 - Transformation  
@@ -12,12 +11,12 @@ This demo includes:
 - Isolated scripts for each step  
 - Artifact and model output management  
 
-The code is organized to be easy to navigate, extend, and integrate with orchestration tools such as Airflow, Prefect, or Dagster.
+May be integrated va Airflow and potentially Dagster
 
 ---
 
 ## 🧱 Project Structure
-ml-pipeline-demo-evolution/
+ml-pipeline-evolution/
 │
 ├── configs/                     
 │   ├── base.yaml
@@ -57,8 +56,8 @@ ml-pipeline-demo-evolution/
 
 ### **1. Clone**
 ```bash
-git clone https://github.com/ProperAI/ml-pipeline-demo-evolution
-cd ml-pipeline-demo-evolution
+git clone https://github.com/ProperAI/ml-pipeline-evolution
+cd ml-pipeline-evolution
 
 
 python scripts/run_ingestion.py --config configs/data_ingestion.yaml
@@ -76,10 +75,10 @@ Outputs are saved to:
 Features
 Modular, testable pipeline components
 Configuration-driven execution
-Clear logging and metrics
-Well-defined input/output boundaries per stage
-Reproducible, environment-agnostic execution
-Easy to extend or orchestrate with workflow tools
+Logging and metrics
+Defined input/output boundaries per stage
+Reproducible and environment-agnostic execution
+Extendible via orchestration/workflow tools
 
 Tech Stack
 Python 3.10+
